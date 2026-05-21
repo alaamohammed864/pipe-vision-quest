@@ -61,8 +61,10 @@ export function Scene3D() {
       side:  { pos: [22, 5, 0] as const,    look: [0, 3, 0] as const },
     };
     const m = map[p];
-    h.camera.position.set(...m.pos); h.camera.lookAt(...m.look);
-    h.controls.target.set(...m.look); h.controls.update();
+    h.camera.position.set(m.pos[0], m.pos[1], m.pos[2]);
+    h.camera.lookAt(m.look[0], m.look[1], m.look[2]);
+    h.controls.target.set(m.look[0], m.look[1], m.look[2]);
+    h.controls.update();
     toast(`View · ${p.toUpperCase()}`);
   }
 
