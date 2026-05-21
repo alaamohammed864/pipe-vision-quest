@@ -4,28 +4,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
+/* =========================================================
+   ROHR2 3D Pro – Design Tokens
+   - dark industrial HMI theme (default)
+   - light mode tokens included for print / bright rooms
+   ========================================================= */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,100 +35,279 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-hmi-bg:        var(--hmi-bg);
+  --color-hmi-panel:     var(--hmi-panel);
+  --color-hmi-card:      var(--hmi-card);
+  --color-hmi-card-2:    var(--hmi-card-2);
+  --color-hmi-border:    var(--hmi-border);
+  --color-hmi-cyan:      var(--hmi-cyan);
+  --color-hmi-blue:      var(--hmi-blue);
+  --color-hmi-green:     var(--hmi-green);
+  --color-hmi-orange:    var(--hmi-orange);
+  --color-hmi-red:       var(--hmi-red);
+  --color-hmi-yellow:    var(--hmi-yellow);
+  --color-hmi-text:      var(--hmi-text);
+  --color-hmi-text-2:    var(--hmi-text-2);
+  --color-hmi-text-dim:  var(--hmi-text-dim);
+
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-body:    "Rajdhani", system-ui, sans-serif;
+  --font-mono:    "Share Tech Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.5rem;
+
+  /* shadcn semantic tokens (mapped to HMI dark) */
+  --background: oklch(0.13 0.03 250);
+  --foreground: oklch(0.95 0.02 230);
+  --card: oklch(0.16 0.03 250);
+  --card-foreground: oklch(0.95 0.02 230);
+  --popover: oklch(0.16 0.03 250);
+  --popover-foreground: oklch(0.95 0.02 230);
+  --primary: oklch(0.78 0.18 220);
+  --primary-foreground: oklch(0.12 0.03 250);
+  --secondary: oklch(0.22 0.03 250);
+  --secondary-foreground: oklch(0.95 0.02 230);
+  --muted: oklch(0.22 0.03 250);
+  --muted-foreground: oklch(0.65 0.04 235);
+  --accent: oklch(0.22 0.03 250);
+  --accent-foreground: oklch(0.95 0.02 230);
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 230);
+  --border: oklch(0.28 0.04 250);
+  --input: oklch(0.28 0.04 250);
+  --ring: oklch(0.78 0.18 220);
+
+  /* HMI raw palette */
+  --hmi-bg:       #050a14;
+  --hmi-panel:    #080e1c;
+  --hmi-card:     #0c1525;
+  --hmi-card-2:   #0f1a2e;
+  --hmi-border:   #1a2d4a;
+  --hmi-cyan:     #00d4ff;
+  --hmi-blue:     #0d6efd;
+  --hmi-green:    #00ff88;
+  --hmi-orange:   #ff6b00;
+  --hmi-red:      #ff2244;
+  --hmi-yellow:   #ffcc00;
+  --hmi-text:     #e8f0fe;
+  --hmi-text-2:   #7a9cc0;
+  --hmi-text-dim: #3a5a80;
+
+  /* Layout dimensions (CSS custom props – #52) */
+  --panel-left: 220px;
+  --panel-right: 300px;
+  --bottom-height: 200px;
+  --titlebar-h: 30px;
+  --menubar-h: 32px;
+  --toolbar-h: 40px;
+  --bottombar-h: 56px;
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+.light {
+  --hmi-bg:       #eef2f7;
+  --hmi-panel:    #ffffff;
+  --hmi-card:     #f4f7fb;
+  --hmi-card-2:   #e8eef5;
+  --hmi-border:   #c9d4e2;
+  --hmi-cyan:     #0277bd;
+  --hmi-blue:     #1565c0;
+  --hmi-green:    #2e7d32;
+  --hmi-orange:   #ef6c00;
+  --hmi-red:      #c62828;
+  --hmi-yellow:   #f9a825;
+  --hmi-text:     #0b1726;
+  --hmi-text-2:   #455a75;
+  --hmi-text-dim: #7a8ca3;
+
+  --background: oklch(0.97 0.005 235);
+  --foreground: oklch(0.18 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 240);
+  --border: oklch(0.85 0.02 235);
+  --muted: oklch(0.92 0.01 235);
+  --muted-foreground: oklch(0.45 0.04 235);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
+  * { border-color: var(--hmi-border); }
+  html, body {
+    background: var(--hmi-bg);
+    color: var(--hmi-text);
+    font-family: var(--font-body);
+    font-size: clamp(11px, 0.85vw, 13px);
   }
-
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    overflow: hidden;
+    height: 100vh;
   }
 }
+
+/* =========================================================
+   Reusable HMI utility classes  (#51 – kill inline styles)
+   ========================================================= */
+@layer components {
+  .hmi-panel {
+    background: var(--hmi-panel);
+    border: 1px solid var(--hmi-border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s;
+  }
+  .hmi-panel:hover { border-color: color-mix(in oklab, var(--hmi-cyan) 25%, transparent); }
+
+  .hmi-panel-header {
+    background: linear-gradient(90deg, var(--hmi-card), var(--hmi-card-2));
+    border-bottom: 1px solid var(--hmi-border);
+    padding: 5px 10px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--hmi-cyan);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hmi-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--hmi-cyan);
+    box-shadow: 0 0 6px var(--hmi-cyan);
+  }
+
+  .hmi-btn {
+    background: var(--hmi-card-2);
+    border: 1px solid var(--hmi-border);
+    color: var(--hmi-cyan);
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .hmi-btn:hover { border-color: var(--hmi-cyan); box-shadow: 0 0 8px color-mix(in oklab, var(--hmi-cyan) 30%, transparent); }
+  .hmi-btn.active { color: var(--hmi-green); border-color: var(--hmi-green); }
+
+  .hmi-tool {
+    width: 28px; height: 28px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 3px; cursor: pointer;
+    color: var(--hmi-text-2);
+    transition: all 0.15s;
+    font-size: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+  }
+  .hmi-tool:hover { background: var(--hmi-card); color: var(--hmi-cyan); border-color: var(--hmi-border); }
+  .hmi-tool.active { color: var(--hmi-green); border-color: var(--hmi-green); background: color-mix(in oklab, var(--hmi-green) 8%, transparent); }
+
+  .hmi-tab {
+    padding: 4px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    color: var(--hmi-text-2);
+    background: transparent;
+    transition: all 0.15s;
+  }
+  .hmi-tab.active {
+    background: linear-gradient(135deg, #0d3a6e, #0a2a50);
+    border-color: var(--hmi-cyan);
+    color: var(--hmi-cyan);
+    box-shadow: 0 0 10px color-mix(in oklab, var(--hmi-cyan) 25%, transparent);
+  }
+  .hmi-tab:hover:not(.active) { background: var(--hmi-card); color: var(--hmi-text); }
+
+  .hmi-select {
+    background: var(--hmi-card);
+    border: 1px solid var(--hmi-border);
+    color: var(--hmi-text);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+  }
+  .hmi-select:focus, .hmi-select:hover { border-color: var(--hmi-cyan); }
+
+  .hmi-mono { font-family: var(--font-mono); }
+  .hmi-display { font-family: var(--font-display); letter-spacing: 1px; }
+
+  .hmi-card-tile {
+    background: var(--hmi-card-2);
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hmi-card-tile:hover { border-color: color-mix(in oklab, var(--hmi-cyan) 30%, transparent); background: color-mix(in oklab, var(--hmi-cyan) 6%, var(--hmi-card-2)); }
+  .hmi-card-tile.active { border-color: var(--hmi-cyan); background: color-mix(in oklab, var(--hmi-cyan) 10%, var(--hmi-card-2)); }
+
+  .hmi-callout {
+    position: absolute;
+    background: color-mix(in oklab, var(--hmi-bg) 92%, transparent);
+    border: 1px solid var(--hmi-cyan);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--hmi-cyan);
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    box-shadow: 0 0 12px color-mix(in oklab, var(--hmi-cyan) 25%, transparent);
+  }
+  .hmi-callout.warn { border-color: var(--hmi-orange); color: var(--hmi-orange); box-shadow: 0 0 12px color-mix(in oklab, var(--hmi-orange) 30%, transparent); }
+  .hmi-callout.ok   { border-color: var(--hmi-green);  color: var(--hmi-green); }
+}
+
+/* Animations (#54 / #55) */
+@keyframes hmi-scan { 0% { transform: translateY(-100%);} 100% { transform: translateY(100vh);} }
+@keyframes hmi-blink { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+.hmi-scanline {
+  position: fixed; left: 0; right: 0; height: 2px; z-index: 999;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--hmi-cyan) 35%, transparent), transparent);
+  animation: hmi-scan 5s linear infinite;
+}
+.hmi-blink { animation: hmi-blink 1.4s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hmi-scanline, .hmi-blink { animation: none !important; }
+  * { transition: none !important; }
+}
+
+/* Range / sliders */
+input[type="range"].hmi-range {
+  width: 100%; accent-color: var(--hmi-cyan); cursor: pointer;
+}
+
+/* Tablet responsiveness (#33 / #35) */
+@media (max-width: 1024px) {
+  :root { --panel-left: 180px; --panel-right: 240px; }
+}
+@media (max-width: 800px) {
+  body::before {
+    content: "⚠ This dashboard is optimised for screens ≥ 1024 px wide.";
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--hmi-bg); color: var(--hmi-orange);
+    font-family: var(--font-mono); padding: 24px; text-align: center;
+  }
+}
+
+/* RTL helper (#50) */
+[dir="rtl"] .hmi-mono, [dir="rtl"] .hmi-display { direction: ltr; unicode-bidi: embed; }
