@@ -28,7 +28,7 @@ export function RightPanel() {
     <div className="flex flex-col gap-1 h-full overflow-y-auto pr-0.5">
 
       <div className="hmi-panel shrink-0">
-        <div className="hmi-panel-header"><div className="hmi-dot" />ANALYSIS SUMMARY</div>
+        <h2 className="hmi-panel-header"><span className="hmi-dot" aria-hidden="true" />ANALYSIS SUMMARY</h2>
         <div className="grid grid-cols-2 gap-1 p-2">
           <SummaryTile k="MAX DISPLACEMENT" v={stats.maxDisp} unit="mm" color="var(--hmi-cyan)" />
           <SummaryTile k="MAX PIPE STRESS" v={stats.maxStress} unit="MPa" color={+stats.maxRatio >= 90 ? "var(--hmi-orange)" : "var(--hmi-cyan)"} />
@@ -40,7 +40,7 @@ export function RightPanel() {
       </div>
 
       <div className="hmi-panel shrink-0">
-        <div className="hmi-panel-header"><div className="hmi-dot" style={{ background: "var(--hmi-green)" }} />STATUS CHECKS</div>
+        <h2 className="hmi-panel-header"><span className="hmi-dot" style={{ background: "var(--hmi-green)" }} aria-hidden="true" />STATUS CHECKS</h2>
         <div className="p-2 flex flex-col gap-1.5">
           <StatusRow ok={+stats.maxDisp < 6} label="DISPLACEMENTS WITHIN LIMIT" />
           <StatusRow ok={+stats.maxRatio < 100} label="PIPE STRESS WITHIN ALLOWABLE" />
@@ -51,7 +51,7 @@ export function RightPanel() {
       </div>
 
       <div className="hmi-panel shrink-0">
-        <div className="hmi-panel-header"><div className="hmi-dot" />SUPPORT REACTIONS</div>
+        <h2 className="hmi-panel-header"><span className="hmi-dot" aria-hidden="true" />SUPPORT REACTIONS</h2>
         <div className="p-1.5 overflow-x-auto">
           <table className="w-full hmi-mono text-[11px]">
             <thead>
@@ -91,7 +91,7 @@ export function RightPanel() {
       </div>
 
       <div className="hmi-panel shrink-0">
-        <div className="hmi-panel-header"><div className="hmi-dot" style={{ background: "var(--hmi-yellow)" }} />NATURAL FREQUENCIES</div>
+        <h2 className="hmi-panel-header"><span className="hmi-dot" style={{ background: "var(--hmi-yellow)" }} aria-hidden="true" />NATURAL FREQUENCIES</h2>
         <div className="p-2 grid grid-cols-3 gap-1 hmi-mono text-[10px]">
           {NATURAL_FREQUENCIES.map((f) => (
             <div key={f.mode} className="bg-[var(--hmi-card-2)] rounded p-1.5 text-center">

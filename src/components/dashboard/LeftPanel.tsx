@@ -18,7 +18,7 @@ export function LeftPanel() {
   const s = useDashboard();
   return (
     <div className="hmi-panel h-full">
-      <div className="hmi-panel-header"><div className="hmi-dot" />STRESS LEGEND</div>
+      <h2 className="hmi-panel-header"><span className="hmi-dot" aria-hidden="true" />STRESS LEGEND</h2>
       <div className="p-2.5 flex flex-col gap-1">
         {BANDS.map((b) => (
           <button key={b.id}
@@ -36,19 +36,23 @@ export function LeftPanel() {
         ))}
       </div>
 
-      <div className="hmi-panel-header"><div className="hmi-dot" style={{ background: "var(--hmi-orange)" }} />STRESS THRESHOLD</div>
+      <h2 className="hmi-panel-header"><span className="hmi-dot" style={{ background: "var(--hmi-orange)" }} aria-hidden="true" />STRESS THRESHOLD</h2>
       <div className="p-2.5 flex flex-col gap-2">
         <div className="flex justify-between hmi-mono text-[10px]">
           <span className="text-[var(--hmi-text-2)]">Show ≥</span>
           <span className="text-[var(--hmi-cyan)]">{(s.stressThreshold * 100).toFixed(0)}%</span>
         </div>
-        <input type="range" min={0} max={100} value={Math.round(s.stressThreshold * 100)}
-               onChange={(e) => s.set("stressThreshold", +e.target.value / 100)} className="hmi-range" />
-        <div className="h-2 rounded overflow-hidden"
+        <input
+          type="range" min={0} max={100} value={Math.round(s.stressThreshold * 100)}
+          onChange={(e) => s.set("stressThreshold", +e.target.value / 100)}
+          aria-label="Stress threshold percentage — only show pipes at or above this stress ratio"
+          className="hmi-range"
+        />
+        <div className="h-2 rounded overflow-hidden" aria-hidden="true"
              style={{ background: "linear-gradient(90deg, #1a6bff, #00cc66, #ffcc00, #ff6b00, #ff2244)" }} />
       </div>
 
-      <div className="hmi-panel-header"><div className="hmi-dot" style={{ background: "var(--hmi-green)" }} />VISIBILITY</div>
+      <h2 className="hmi-panel-header"><span className="hmi-dot" style={{ background: "var(--hmi-green)" }} aria-hidden="true" />VISIBILITY</h2>
       <div className="p-2.5 flex flex-col gap-1">
         {VIS.map(([g, label]) => (
           <label key={g} className="flex items-center gap-2 cursor-pointer hmi-mono text-[11px] px-1 py-0.5 rounded hover:bg-[color-mix(in_oklab,var(--hmi-cyan)_5%,transparent)]">
@@ -62,13 +66,17 @@ export function LeftPanel() {
         ))}
       </div>
 
-      <div className="hmi-panel-header"><div className="hmi-dot" />CAMERA</div>
+      <h2 className="hmi-panel-header"><span className="hmi-dot" aria-hidden="true" />CAMERA</h2>
       <div className="p-2.5 flex flex-col gap-2 hmi-mono text-[10px]">
         <div className="flex justify-between text-[var(--hmi-text-2)]">
           <span>Rotation</span><span className="text-[var(--hmi-cyan)]">{(s.rotSpeed * 1000).toFixed(2)}</span>
         </div>
-        <input type="range" min={0} max={50} value={Math.round(s.rotSpeed * 10000)}
-               onChange={(e) => s.set("rotSpeed", +e.target.value / 10000)} className="hmi-range" />
+        <input
+          type="range" min={0} max={50} value={Math.round(s.rotSpeed * 10000)}
+          onChange={(e) => s.set("rotSpeed", +e.target.value / 10000)}
+          aria-label="Camera auto-rotation speed"
+          className="hmi-range"
+        />
       </div>
     </div>
   );

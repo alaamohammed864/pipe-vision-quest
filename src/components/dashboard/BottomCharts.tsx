@@ -52,14 +52,14 @@ export function BottomCharts() {
   return (
     <div className="grid grid-cols-2 gap-1 h-full">
       <div className="hmi-panel">
-        <div className="hmi-panel-header">
-          <div className="hmi-dot" />DISPLACEMENT PROFILE — {s.loadCase}
+        <h2 className="hmi-panel-header">
+          <span className="hmi-dot" aria-hidden="true" />DISPLACEMENT PROFILE — {s.loadCase}
           {hover?.chart === "disp" && (
             <span className="ml-auto hmi-mono text-[10px] text-[var(--hmi-cyan)]">
               idx {hover.idx} · {hover.v.toFixed(2)} mm
             </span>
           )}
-        </div>
+        </h2>
         <div className="flex-1 relative">
           <canvas ref={dispRef} className="w-full h-full block"
                   onMouseMove={onMove("disp", dispRef.current)}
@@ -68,15 +68,15 @@ export function BottomCharts() {
       </div>
 
       <div className="hmi-panel">
-        <div className="hmi-panel-header">
-          <div className="hmi-dot" style={{ background: "var(--hmi-orange)" }} />
+        <h2 className="hmi-panel-header">
+          <span className="hmi-dot" style={{ background: "var(--hmi-orange)" }} aria-hidden="true" />
           STRESS HISTOGRAM (lines per band)
           {hover?.chart === "stress" && (
             <span className="ml-auto hmi-mono text-[10px] text-[var(--hmi-orange)]">
               {(hover.idx * 12.5).toFixed(0)}-{((hover.idx + 1) * 12.5).toFixed(0)}% · {hover.v} lines
             </span>
           )}
-        </div>
+        </h2>
         <div className="flex-1 relative">
           <canvas ref={stressRef} className="w-full h-full block"
                   onMouseMove={onMove("stress", stressRef.current)}

@@ -1,0 +1,19 @@
+# ROHR2 3D Pro
+
+> Interactive 3D pipe stress analysis dashboard implementing ASME B31.3
+> calculations, with live load cases, support reactions, stress
+> histograms, and a P&ID schematic view for plant piping engineers.
+
+ROHR2 3D Pro is a browser-based engineering HMI that lets piping
+engineers explore a 3D plant model (towers, exchangers, tanks, vessels,
+pipes, supports) and switch between Operating, Cold, Thermal, Seismic,
+and Wind load cases. Stress ratios are computed per ASME B31.3 and
+colour-coded across pipe segments; supports show reaction force
+percentages versus allowable. A flat 2D P&ID view of the same plant is
+available alongside the 3D model.
+
+## Pages
+
+- [Dashboard](/): 3D plant model, P&ID schematic, stress legend,
+  visibility controls, support-reaction table, displacement and stress
+  histograms, and CSV export.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pipe-vision-quest.lovable.app/sitemap.xml
