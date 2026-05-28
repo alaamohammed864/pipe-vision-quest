@@ -118,7 +118,11 @@ export function Scene3D() {
   /* Keyboard shortcuts (#15) */
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") { s.set("isolateId", null); s.set("selectedId", null); }
+      if (e.key === "Escape") {
+        s.set("isolateId", null);
+        s.set("selectedId", null);
+        if (s.annotationMode) s.set("annotationMode", false);
+      }
       if (e.key === "r" || e.key === "R") preset("iso");
       if (e.key === "?") s.set("showShortcuts", true);
       if (e.key === " ") { e.preventDefault(); s.toggle("animPlaying"); }
