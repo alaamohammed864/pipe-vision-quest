@@ -16,21 +16,21 @@ export function Dashboard() {
       <div className="hmi-scanline" />
       <TitleBar />
       <Toolbar />
-      <div className="flex-1 grid gap-1 p-1 overflow-hidden"
+      <main className="flex-1 grid gap-1 p-1 overflow-hidden" aria-label="Pipe stress analysis workspace"
            style={{ gridTemplateColumns: "var(--panel-left) 1fr var(--panel-right)",
                     gridTemplateRows: "1fr var(--bottom-height)" }}>
-        <div className="row-span-2 overflow-y-auto"><LeftPanel /></div>
-        <div className="hmi-panel relative overflow-hidden">
+        <aside className="row-span-2 overflow-y-auto" aria-label="Legend, threshold and visibility controls"><LeftPanel /></aside>
+        <section className="hmi-panel relative overflow-hidden" aria-label="Plant model viewport">
           {/* Always mount Scene3D so the WebGL context survives view toggling;
               hide it visually when the P&ID view is active. */}
           <div className="absolute inset-0" style={{ visibility: view === "3d" ? "visible" : "hidden" }}>
             <Scene3D />
           </div>
           {view === "pid" && <PIDView />}
-        </div>
-        <div className="row-span-2 overflow-y-auto"><RightPanel /></div>
-        <div className="col-start-2 overflow-hidden"><BottomCharts /></div>
-      </div>
+        </section>
+        <aside className="row-span-2 overflow-y-auto" aria-label="Analysis summary and support reactions"><RightPanel /></aside>
+        <section className="col-start-2 overflow-hidden" aria-label="Displacement and stress charts"><BottomCharts /></section>
+      </main>
       <BottomBar />
       <ShortcutsModal />
     </div>
