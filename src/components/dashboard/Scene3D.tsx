@@ -153,10 +153,21 @@ export function Scene3D() {
       <div
         ref={wrapRef}
         className="absolute inset-0"
+        style={{ cursor: s.annotationMode ? "crosshair" : undefined }}
         onMouseMove={onMove}
         onClick={onClick}
         onDoubleClick={onDouble}
       />
+
+      {/* Annotations overlay (always rendered, hides itself when empty) */}
+      <AnnotationsLayer sceneRef={handlesRef} />
+
+      {/* Annotation-mode banner */}
+      {s.annotationMode && (
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-40 hmi-display text-[11px] px-3 py-1.5 bg-[var(--hmi-cyan)]/15 border border-[var(--hmi-cyan)] text-[var(--hmi-cyan)] hmi-blink">
+          📍 ANNOTATION MODE — CLICK A POINT IN THE SCENE · ESC TO EXIT
+        </div>
+      )}
 
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-[var(--hmi-bg)]/60 backdrop-blur-sm z-20">
