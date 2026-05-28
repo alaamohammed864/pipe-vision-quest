@@ -18,8 +18,9 @@ export function Toolbar() {
 
       <div className="w-px h-6 bg-[var(--hmi-border)] mx-1" />
 
-      <label className="hmi-mono text-[10px] text-[var(--hmi-text-2)]">LOAD CASE</label>
+      <label htmlFor="hmi-load-case" className="hmi-mono text-[10px] text-[var(--hmi-text-2)]">LOAD CASE</label>
       <select
+        id="hmi-load-case"
         className="hmi-select"
         value={s.loadCase}
         onChange={(e) => s.set("loadCase", e.target.value as typeof s.loadCase)}
@@ -27,8 +28,9 @@ export function Toolbar() {
         {LOAD_CASES.map((lc) => <option key={lc} value={lc}>{lc}</option>)}
       </select>
 
-      <label className="hmi-mono text-[10px] text-[var(--hmi-text-2)]">RESULT</label>
+      <label htmlFor="hmi-result" className="hmi-mono text-[10px] text-[var(--hmi-text-2)]">RESULT</label>
       <select
+        id="hmi-result"
         className="hmi-select"
         value={s.result}
         onChange={(e) => s.set("result", e.target.value as typeof s.result)}
