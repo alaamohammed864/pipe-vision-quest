@@ -431,5 +431,6 @@ export function buildScene(container: HTMLElement): SceneHandles {
     pipeMeshes, supportObjs, equipmentObjs,
     dispose, setLoadCase, setDeformScale, setStressThreshold,
     setXray, setWireframe, setVisibility, isolate, highlightSupport, raycastAt,
+    raycastWorld, projectToScreen,
   };
 }
