@@ -3,6 +3,7 @@ import { buildScene, type SceneHandles } from "@/lib/dashboard/sceneBuilder";
 import { useDashboard } from "@/lib/dashboard/store";
 import { toast } from "sonner";
 import { InfoPanel } from "./InfoPanel";
+import { AnnotationsLayer } from "./AnnotationsLayer";
 
 /**
  * Scene3D — owns the Three.js lifecycle and reacts to store changes.
@@ -87,6 +88,18 @@ export function Scene3D() {
 
   function onClick(e: React.MouseEvent) {
     const h = handlesRef.current; if (!h) return;
+    /* Annotation placement mode */
+    if (s.annotationMode) {
+      const hit = h.raycastWorld(e.clientX, e.clientY);
+      if (!hit) { toast.error("Click on a point in the scene"); return; }
+      const text = window.prompt("Annotation note:", "Inspection point");
+      if (text === null) return;
+      const COLORS = ["#00e5ff", "#ffcc00", "#ff4477", "#73ffb8", "#a78bfa"];
+      const color = COLORS[s.annotations.length % COLORS.length];
+      s.addAnnotation({ pos: hit.point, text: text || "—", color });
+      toast.success("Annotation added");
+      return;
+    }
     const hit = h.raycastAt(e.clientX, e.clientY);
     if (!hit) { s.set("selectedId", null); return; }
     if (hit.kind === "support") s.set("selectedSupport", hit.id);
