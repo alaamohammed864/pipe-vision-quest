@@ -33,6 +33,8 @@ export interface SceneHandles {
   isolate: (id: string | null) => void;
   highlightSupport: (id: string | null) => void;
   raycastAt: (clientX: number, clientY: number) => null | { kind: "equipment" | "pipe" | "support"; id: string };
+  raycastWorld: (clientX: number, clientY: number) => null | { point: [number, number, number]; id?: string; kind?: string };
+  projectToScreen: (pos: readonly [number, number, number]) => { x: number; y: number; visible: boolean };
 }
 
 /** Shared materials – created once. */
@@ -267,6 +269,51 @@ export function buildScene(container: HTMLElement): SceneHandles {
     return null;
   }
 
+  /** Raycast for annotation placement: return world point + optional hit id.
+   *  Falls back to a horizontal plane at y=0 when nothing is hit. */
+  const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const groundHit = new THREE.Vector3();
+  function raycastWorld(clientX: number, clientY: number) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(ndc, camera);
+    const hits: THREE.Intersection[] = [];
+    [groups.tower, groups.hex, groups.tank, groups.vessel, groups.pipes, groups.support].forEach((g) =>
+      raycaster.intersectObject(g, true, hits),
+    );
+    hits.sort((a, b) => a.distance - b.distance);
+    if (hits.length) {
+      const h = hits[0];
+      let n: THREE.Object3D | null = h.object;
+      while (n && !n.userData?.kind) n = n.parent;
+      return {
+        point: [h.point.x, h.point.y, h.point.z] as [number, number, number],
+        id: n?.userData?.id as string | undefined,
+        kind: n?.userData?.kind as string | undefined,
+      };
+    }
+    if (raycaster.ray.intersectPlane(groundPlane, groundHit)) {
+      return { point: [groundHit.x, groundHit.y, groundHit.z] as [number, number, number] };
+    }
+    return null;
+  }
+
+  const projVec = new THREE.Vector3();
+  function projectToScreen(pos: readonly [number, number, number]) {
+    projVec.set(pos[0], pos[1], pos[2]);
+    const camToPoint = projVec.clone().sub(camera.position);
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+    const behind = camToPoint.dot(forward) <= 0;
+    projVec.project(camera);
+    const rect = renderer.domElement.getBoundingClientRect();
+    const x = (projVec.x * 0.5 + 0.5) * rect.width;
+    const y = (-projVec.y * 0.5 + 0.5) * rect.height;
+    const visible = !behind && projVec.x >= -1 && projVec.x <= 1 && projVec.y >= -1 && projVec.y <= 1;
+    return { x, y, visible };
+  }
+
   /* ------------------- State setters ------------------- */
   function setLoadCase(lc: LoadCase) {
     pipeMeshes.forEach(({ mesh, pipe }) => {
@@ -384,5 +431,6 @@ export function buildScene(container: HTMLElement): SceneHandles {
     pipeMeshes, supportObjs, equipmentObjs,
     dispose, setLoadCase, setDeformScale, setStressThreshold,
     setXray, setWireframe, setVisibility, isolate, highlightSupport, raycastAt,
+    raycastWorld, projectToScreen,
   };
 }
