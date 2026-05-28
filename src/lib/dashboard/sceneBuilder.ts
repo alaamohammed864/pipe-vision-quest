@@ -33,6 +33,8 @@ export interface SceneHandles {
   isolate: (id: string | null) => void;
   highlightSupport: (id: string | null) => void;
   raycastAt: (clientX: number, clientY: number) => null | { kind: "equipment" | "pipe" | "support"; id: string };
+  raycastWorld: (clientX: number, clientY: number) => null | { point: [number, number, number]; id?: string; kind?: string };
+  projectToScreen: (pos: readonly [number, number, number]) => { x: number; y: number; visible: boolean };
 }
 
 /** Shared materials – created once. */
