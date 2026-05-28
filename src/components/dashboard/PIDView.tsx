@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { EQUIPMENT, PIPES, SUPPORTS, type EquipmentDef, type PipeDef } from "@/data/plantModel";
-import { calcStress, stressColor } from "@/lib/dashboard/stress";
+import { calcStress, stressColorCss } from "@/lib/dashboard/stress";
 import { useDashboard } from "@/lib/dashboard/store";
 
 /**
@@ -34,7 +34,7 @@ export function PIDView() {
 
   function pipeColor(p: PipeDef) {
     const { ratio } = calcStress(p, s.loadCase);
-    return ratio >= s.stressThreshold - 0.001 ? stressColor(ratio) : "#37536f";
+    return ratio >= s.stressThreshold - 0.001 ? stressColorCss(ratio) : "#37536f";
   }
 
   function eqSymbol(e: EquipmentDef) {
