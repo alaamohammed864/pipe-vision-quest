@@ -47,6 +47,43 @@ export function Toolbar() {
 
       <div className="w-px h-6 bg-[var(--hmi-border)] mx-1" />
 
+      {/* View mode 3D / P&ID */}
+      <button
+        className={"hmi-tool " + (s.view === "3d" ? "active" : "")}
+        title="3D Plant Model"
+        onClick={() => s.set("view", "3d")}
+      >3D</button>
+      <button
+        className={"hmi-tool " + (s.view === "pid" ? "active" : "")}
+        title="P&ID Schematic View"
+        onClick={() => s.set("view", "pid")}
+      >P&amp;ID</button>
+
+      <div className="w-px h-6 bg-[var(--hmi-border)] mx-1" />
+
+      {/* Annotation tools */}
+      <button
+        className={"hmi-tool " + (s.annotationMode ? "active" : "")}
+        title={s.annotationMode ? "Exit annotation mode (Esc)" : "Add 3D annotation — click any point in the scene"}
+        onClick={() => {
+          const next = !s.annotationMode;
+          s.set("annotationMode", next);
+          if (next) {
+            s.set("view", "3d");
+            toast("Annotation mode ON — click any point in the 3D scene");
+          }
+        }}
+      >📍</button>
+      {s.annotations.length > 0 && (
+        <button
+          className="hmi-tool"
+          title={`Clear ${s.annotations.length} annotation(s)`}
+          onClick={() => { s.clearAnnotations(); toast.success("Annotations cleared"); }}
+        >🗑</button>
+      )}
+
+      <div className="w-px h-6 bg-[var(--hmi-border)] mx-1" />
+
       <button className="hmi-tool" title="Export pipes CSV"
         onClick={() => { exportPipesCsv(PIPES, s.loadCase); toast.success("Pipes CSV exported"); }}>⤓</button>
       <button className="hmi-tool" title="Export supports CSV"
